@@ -235,6 +235,27 @@ int Afseal::noise_level(AfCtxt &ctxt)
   return this->get_decryptor()->invariant_noise_budget(_dyn_c(ctxt));
 }
 
+// MODULUS LEVEL (number of moduli consumed since the first data level)
+static int _mod_level_from_parms_id(shared_ptr<SEALContext> context,
+                                    const seal::parms_id_type &parms_id)
+{
+  auto data = context->get_context_data(parms_id);
+  if (!data)
+  {
+    return 0; // e.g. plaintexts not in NTT form (parms_id_zero)
+  }
+  return static_cast<int>(context->first_context_data()->chain_index() -
+                          data->chain_index());
+}
+int Afseal::get_mod_level_ctxt(AfCtxt &ctxt)
+{
+  return _mod_level_from_parms_id(this->get_context(), _dyn_c(ctxt).parms_id());
+}
+int Afseal::get_mod_level_ptxt(AfPtxt &ptxt)
+{
+  return _mod_level_from_parms_id(this->get_context(), _dyn_p(ptxt).parms_id());
+}
+
 // -----------------------------------------------------------------------------
 // ---------------------------------- CODEC -----------------------------------
 // -----------------------------------------------------------------------------

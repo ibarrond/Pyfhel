@@ -102,6 +102,10 @@ cdef extern from "Afhel.h" nogil:
         # NOISE LEVEL
         int noise_level(AfCtxt& ctxtInOut) except +
 
+        # MODULUS LEVEL
+        int get_mod_level_ctxt(AfCtxt& ctxt) except +
+        int get_mod_level_ptxt(AfPtxt& ptxt) except +
+
         # ------------------------------ CODEC ---------------------------------
         # ENCODE
         # bfv

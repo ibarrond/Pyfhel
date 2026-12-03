@@ -277,6 +277,7 @@ cdef class PyCtxt:
                 deref(inputter), deref(self._ptr_ctxt))
         finally:
             del inputter
+        self._mod_level = self._pyfhel.afseal.get_mod_level_ctxt(deref(self._ptr_ctxt))
         if scheme is not None:
             self._scheme = to_Scheme_t(scheme).value
         return size
@@ -304,6 +305,7 @@ cdef class PyCtxt:
         cdef stringstream inputter
         inputter.write(content,len(content))
         self._pyfhel.afseal.load_ciphertext(inputter, deref(self._ptr_ctxt))
+        self._mod_level = self._pyfhel.afseal.get_mod_level_ctxt(deref(self._ptr_ctxt))
         if scheme is not None:
             self._scheme = to_Scheme_t(scheme).value
 

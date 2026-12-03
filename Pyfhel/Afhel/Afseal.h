@@ -291,6 +291,13 @@ class Afseal: public Afhel {
   // NOISE MEASUREMENT
   int noise_level(AfCtxt &ctxt);
 
+  /**
+   * @brief Number of moduli consumed by a ciphertext/plaintext, derived from
+   *        its parms_id (first_context_data chain_index - own chain_index).
+   */
+  int get_mod_level_ctxt(AfCtxt &ctxt);
+  int get_mod_level_ptxt(AfPtxt &ptxt);
+
   // ------------------------------ CODEC -------------------------------
   // ENCODE
   // bfv

@@ -97,6 +97,10 @@ class Afhel {
   // NOISE MEASUREMENT
   virtual int noise_level(AfCtxt &cipher1) = 0;
 
+  // MODULUS LEVEL
+  virtual int get_mod_level_ctxt(AfCtxt &cipher1) = 0;
+  virtual int get_mod_level_ptxt(AfPtxt &plain1) = 0;
+
   // ------------------------------ CODEC -------------------------------
   // ENCODE
   // bfv
