@@ -227,6 +227,7 @@ cdef class PyPtxt:
             self._pyfhel.afseal.load_plaintext(deref(inputter), deref(self._ptr_ptxt))
         finally:
             del inputter
+        self._mod_level = self._pyfhel.afseal.get_mod_level_ptxt(deref(self._ptr_ptxt))
         if scheme is not None:
             self.scheme = to_Scheme_t(scheme)
 
@@ -247,6 +248,7 @@ cdef class PyPtxt:
         cdef stringstream inputter
         inputter.write(content,len(content))
         self._pyfhel.afseal.load_plaintext(inputter, deref(self._ptr_ptxt))
+        self._mod_level = self._pyfhel.afseal.get_mod_level_ptxt(deref(self._ptr_ptxt))
         if scheme is not None:
             self.scheme = to_Scheme_t(scheme)
 
